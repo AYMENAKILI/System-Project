@@ -1,0 +1,144 @@
+/* ========= Base Reset ========= */
+:root {
+  --background: #000814;
+  --foreground: #d4eeff;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #000;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ========= App Wrapper ========= */
+.app-bg {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ========= Background Frame ========= */
+.app-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+
+  background-image: url("/system/combined-frame.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+  pointer-events: none;
+
+  /* Mild static glow */
+  filter: drop-shadow(0 0 25px #00c8ff) brightness(1.05);
+}
+
+/* ===============================
+   HOLOGRAM EFFECTS ON TOP BORDER
+   =============================== */
+.app-bg::after {
+  content: "";
+  position: fixed;
+  top: -5px;
+  left: 0;
+  width: 100%;
+  height: 230px;
+  pointer-events: none;
+  z-index: 6;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 225, 255, 0.7),
+    rgba(0, 150, 255, 0.35),
+    rgba(0, 40, 60, 0.15),
+    transparent
+  );
+
+  filter: blur(32px) drop-shadow(0 0 25px #00eaff);
+
+  /* Hologram flicker + pulse */
+  animation:
+    hologram-flicker 3.5s infinite linear,
+    hologram-pulse 6s infinite ease-in-out;
+}
+
+/* ===============================
+   BOTTOM BORDER HOLOGRAM EFFECT
+   =============================== */
+.app-bg .bottom-glow {
+  position: fixed;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 230px;
+  pointer-events: none;
+  z-index: 6;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 225, 255, 0.65),
+    rgba(0, 150, 255, 0.3),
+    rgba(0, 40, 60, 0.15),
+    transparent
+  );
+
+  filter: blur(32px) drop-shadow(0 0 22px #00eaff);
+
+  animation:
+    hologram-flicker 3.5s infinite linear,
+    hologram-pulse 6s infinite ease-in-out;
+}
+
+/* ========= CONTENT ========= */
+.app-content {
+  position: relative;
+  z-index: 10;
+
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===============================
+   HOLOGRAM ANIMATIONS
+   =============================== */
+
+/* Random subtle flicker */
+@keyframes hologram-flicker {
+  0%, 19%, 22%, 53%, 56%, 100% {
+    opacity: 1;
+  }
+  20%, 55% {
+    opacity: 0.85;
+  }
+  21% {
+    opacity: 0.92;
+  }
+}
+
+/* Smooth rising/falling energy pulse */
+@keyframes hologram-pulse {
+  0%, 100% {
+    filter: blur(30px)
+      drop-shadow(0 0 20px #00eaff)
+      brightness(1.0);
+  }
+  50% {
+    filter: blur(34px)
+      drop-shadow(0 0 35px #00eaff)
+      brightness(1.25);
+  }
+}
